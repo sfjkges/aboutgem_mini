@@ -17,7 +17,7 @@ export const BentoGrid: React.FC = () => {
   const videoMinutes = Math.round((tokenSliderValue / 1000) * 60);
 
   return (
-    <section id="features" className="py-24 relative">
+    <section className="py-10 sm:py-14 relative">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 font-figma-mono text-xs text-neutral-500 dark:text-neutral-400 mb-3 tracking-widest uppercase">
@@ -72,12 +72,12 @@ export const BentoGrid: React.FC = () => {
                   </div>
                   <p className="text-neutral-800 dark:text-neutral-200 leading-relaxed">
                     당사의 차세대 플랫폼 도입 이후 업무 파이프라인의 처리 속도가 획기적으로 개선되었습니다.{' '}
-                    <span className="bg-[#dceeb1] text-black px-1.5 py-0.5 rounded font-medium">
+                    <span className="bg-[#dbeafe] text-blue-950 px-1.5 py-0.5 rounded font-medium">
                       Gemini가 추천한 3단계 자동화 모델을 적용하여 12시간 소요되던 데이터 검증을 4분으로 단축 완료.
                     </span>
                   </p>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f7f7f5] dark:bg-neutral-800 text-black dark:text-white text-[11px] font-medium border border-[#e6e6e6] dark:border-neutral-700">
-                    <span>✨ 제안 수락하기 [Tab]</span>
+                    <span>제안 수락하기 [Tab]</span>
                     <span className="text-neutral-400 text-[10px]">또는 ⌘Z</span>
                   </div>
                 </div>
@@ -86,7 +86,7 @@ export const BentoGrid: React.FC = () => {
                 <div className="p-3.5 rounded-xl bg-white dark:bg-neutral-900 border border-[#e6e6e6] dark:border-neutral-800 space-y-2.5 text-left">
                   <div className="flex items-center justify-between text-[11px] text-black dark:text-white font-bold">
                     <span>Gmail Copilot</span>
-                    <span className="text-[#1ea64a] font-normal font-figma-mono">● LIVE</span>
+                    <span className="text-sky-600 dark:text-sky-300 font-semibold font-figma-mono">LIVE</span>
                   </div>
                   <div className="text-[11px] text-neutral-600 dark:text-neutral-300 line-clamp-2">
                     "Sarah 이사에게 보낼 99.95% SLA 계약 회신 초안이 생성되었습니다."
@@ -163,10 +163,10 @@ export const BentoGrid: React.FC = () => {
           </div>
 
           {/* Card 3: NotebookLM Pro (Span 1) */}
-          <div className="rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] p-7 md:p-8 flex flex-col justify-between hover:border-emerald-500/30 transition-all duration-300 group shadow-md dark:shadow-none">
+          <div className="rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] p-7 md:p-8 flex flex-col justify-between hover:border-sky-400/40 transition-all duration-300 group shadow-md dark:shadow-none">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 uppercase tracking-wide">
+                <span className="text-xs font-semibold text-sky-600 dark:text-sky-300 flex items-center gap-1.5 uppercase tracking-wide">
                   <FileSearch className="w-3.5 h-3.5" />
                   NotebookLM Pro
                 </span>
@@ -190,7 +190,7 @@ export const BentoGrid: React.FC = () => {
             </div>
 
             <div className="text-xs text-slate-500 dark:text-slate-400">
-              <strong className="text-emerald-600 dark:text-emerald-300 font-semibold">Pro 업그레이드:</strong> 소스 300개 대폭 확장 & 무제한 생성
+              <strong className="text-sky-600 dark:text-sky-300 font-semibold">Pro 업그레이드:</strong> 소스 300개 대폭 확장 & 무제한 생성
             </div>
           </div>
 

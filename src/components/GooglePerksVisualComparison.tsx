@@ -15,16 +15,16 @@ export const GooglePerksVisualComparison: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'storage' | 'notebook' | 'media' | 'infra'>('storage');
 
   return (
-    <section className="py-20 relative px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto rounded-[32px] bg-[#dceeb1] text-black p-6 sm:p-12 border border-black/10 shadow-sm relative overflow-hidden">
+    <section className="py-12 sm:py-16 relative px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto rounded-[32px] bg-[#e0f2fe] dark:bg-[#0d1528] text-slate-950 dark:text-white p-6 sm:p-12 border border-[#bae6fd] dark:border-blue-800/40 shadow-sm relative overflow-hidden transition-colors">
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 font-figma-mono text-xs text-neutral-800 mb-3 tracking-widest uppercase font-bold">
+          <div className="inline-flex items-center gap-2 font-figma-mono text-xs text-sky-900 dark:text-sky-300 mb-3 tracking-widest uppercase font-bold">
             <span>NON-AI GOOGLE ECOSYSTEM COMPARISON</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-black tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-tight">
             제미나이 빼고도 이렇게 차이 납니다
           </h2>
-          <p className="text-neutral-800 text-sm sm:text-base mt-2 font-normal" style={{ textWrap: 'balance' }}>
+          <p className="text-slate-700 dark:text-slate-300 text-sm sm:text-base mt-2 font-normal" style={{ textWrap: 'balance' }}>
             순수 챗봇 기능 외에 스토리지, NotebookLM, 클라우드 드라이브, 영상·오디오 생성, 개발자 인프라까지 요금제별 격차를 시각적으로 확인하세요.
           </p>
 
@@ -34,8 +34,8 @@ export const GooglePerksVisualComparison: React.FC = () => {
               onClick={() => setActiveTab('storage')}
               className={`px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
                 activeTab === 'storage'
-                  ? 'bg-black text-white shadow-sm'
-                  : 'bg-white text-black border border-black/15 hover:border-black'
+                  ? 'bg-black dark:bg-[#c4b5fd] text-white dark:text-black shadow-sm'
+                  : 'bg-white dark:bg-white/10 text-slate-900 dark:text-white border border-slate-300 dark:border-white/15 hover:border-blue-500'
               }`}
             >
               <HardDrive className="w-3.5 h-3.5" />
@@ -46,8 +46,8 @@ export const GooglePerksVisualComparison: React.FC = () => {
               onClick={() => setActiveTab('notebook')}
               className={`px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
                 activeTab === 'notebook'
-                  ? 'bg-black text-white shadow-sm'
-                  : 'bg-white text-black border border-black/15 hover:border-black'
+                  ? 'bg-black dark:bg-[#c4b5fd] text-white dark:text-black shadow-sm'
+                  : 'bg-white dark:bg-white/10 text-slate-900 dark:text-white border border-slate-300 dark:border-white/15 hover:border-blue-500'
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
@@ -58,8 +58,8 @@ export const GooglePerksVisualComparison: React.FC = () => {
               onClick={() => setActiveTab('media')}
               className={`px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
                 activeTab === 'media'
-                  ? 'bg-black text-white shadow-sm'
-                  : 'bg-white text-black border border-black/15 hover:border-black'
+                  ? 'bg-black dark:bg-[#c4b5fd] text-white dark:text-black shadow-sm'
+                  : 'bg-white dark:bg-white/10 text-slate-900 dark:text-white border border-slate-300 dark:border-white/15 hover:border-blue-500'
               }`}
             >
               <ImageIcon className="w-3.5 h-3.5" />
@@ -70,8 +70,8 @@ export const GooglePerksVisualComparison: React.FC = () => {
               onClick={() => setActiveTab('infra')}
               className={`px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
                 activeTab === 'infra'
-                  ? 'bg-black text-white shadow-sm'
-                  : 'bg-white text-black border border-black/15 hover:border-black'
+                  ? 'bg-black dark:bg-[#c4b5fd] text-white dark:text-black shadow-sm'
+                  : 'bg-white dark:bg-white/10 text-slate-900 dark:text-white border border-slate-300 dark:border-white/15 hover:border-blue-500'
               }`}
             >
               <Cpu className="w-3.5 h-3.5" />
@@ -95,7 +95,7 @@ export const GooglePerksVisualComparison: React.FC = () => {
                     Google Drive, Gmail, Google Photos에서 원본 화질로 공유되는 용량입니다.
                   </p>
                 </div>
-                <div className="flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-sky-300">
                   <Users className="w-4 h-4" />
                   <span>Pro 플랜: 가족 5인 무료 공유</span>
                 </div>
@@ -141,8 +141,8 @@ export const GooglePerksVisualComparison: React.FC = () => {
                     <div className="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full shadow-md" style={{ width: '70%' }} />
                   </div>
                   <div className="flex flex-wrap items-center justify-between text-[11px] text-slate-600 dark:text-slate-300 mt-2">
-                    <span>📸 고화질 사진 120만 장 or 4K 영화 250편 보관 가능</span>
-                    <strong className="text-emerald-600 dark:text-emerald-400">가족 5명에게 독립된 스토리지 분할 제공</strong>
+                    <span>고화질 사진 120만 장 or 4K 영화 250편 보관 가능</span>
+                    <strong className="text-blue-700 dark:text-sky-300">가족 5명에게 독립된 스토리지 분할 제공</strong>
                   </div>
                 </div>
 
@@ -227,7 +227,7 @@ export const GooglePerksVisualComparison: React.FC = () => {
               <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-white/[0.06]">
                 <div>
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <ImageIcon className="w-5 h-5 text-emerald-500" />
+                    <ImageIcon className="w-5 h-5 text-sky-500 dark:text-sky-300" />
                     <span>이미지 & 비디오 생성 (Imagen 3 & Veo 2) 혜택</span>
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -256,27 +256,27 @@ export const GooglePerksVisualComparison: React.FC = () => {
                   </ul>
                 </div>
 
-                <div className="p-5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border-2 border-emerald-500">
+                <div className="p-5 rounded-xl bg-[#e0f2fe]/80 dark:bg-sky-950/30 border-2 border-sky-400 dark:border-sky-400">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-emerald-600 dark:text-emerald-300">Google AI Pro</span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white font-bold">크리에이터 필수</span>
+                    <span className="text-xs font-bold text-sky-800 dark:text-sky-300">Google AI Pro</span>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-600 text-white font-bold">크리에이터 필수</span>
                   </div>
                   <h4 className="text-base font-bold text-slate-900 dark:text-white mt-1">4K UHD + Veo 2 비디오</h4>
                   <ul className="mt-3 space-y-2 text-xs text-slate-700 dark:text-slate-200">
                     <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 dark:text-sky-300" />
                       <span><strong>Imagen 3 4K</strong> 포토리얼리스틱 초고화질</span>
                     </li>
                     <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 dark:text-sky-300" />
                       <span><strong>Veo 2</strong> 6초 시네마틱 모션 비디오 클립</span>
                     </li>
                     <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 dark:text-sky-300" />
                       <span>Google Slides & Docs 화면 내 원클릭 이미지 배치</span>
                     </li>
                     <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 dark:text-sky-300" />
                       <span>Google 포토 매직 에디터 무제한 AI 사진 보정</span>
                     </li>
                   </ul>

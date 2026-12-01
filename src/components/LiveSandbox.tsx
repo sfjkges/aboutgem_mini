@@ -168,7 +168,7 @@ export const LiveSandbox: React.FC = () => {
     : currentTab.aiResponseContent;
 
   return (
-    <section id="sandbox" className="py-20 relative">
+    <section className="py-10 sm:py-14 relative">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 font-figma-mono text-xs text-neutral-500 dark:text-neutral-400 mb-3 tracking-widest uppercase">
@@ -188,9 +188,9 @@ export const LiveSandbox: React.FC = () => {
           {/* Window Chrome Header */}
           <div className="px-5 py-3 bg-[#f7f7f5] dark:bg-white/[0.03] border-b border-[#e6e6e6] dark:border-white/[0.06] flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56] border border-black/20 inline-block"></span>
-              <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e] border border-black/20 inline-block"></span>
-              <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f] border border-black/20 inline-block"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-sky-300 dark:bg-sky-400/70 inline-block"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-blue-300 dark:bg-blue-400/70 inline-block"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-violet-300 dark:bg-violet-400/70 inline-block"></span>
               <span className="ml-2 font-figma-mono text-[11px] text-neutral-400">gemini-sandbox-workspace.app</span>
             </div>
 
@@ -341,8 +341,8 @@ export const LiveSandbox: React.FC = () => {
                         <span
                           className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
                             liveResponse.source === 'live-api'
-                              ? 'bg-[#1ea64a]/15 text-[#1ea64a] border border-[#1ea64a]/30'
-                              : 'bg-[#dceeb1] text-black'
+                              ? 'bg-[#e0f2fe] text-blue-800 border border-[#bae6fd] dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30'
+                              : 'bg-[#ede9fe] text-violet-900 border border-[#ddd6fe] dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-500/30'
                           }`}
                         >
                           {liveResponse.source === 'live-api'
@@ -369,7 +369,7 @@ export const LiveSandbox: React.FC = () => {
                   >
                     {copied ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                        <Check className="w-3.5 h-3.5 text-blue-600 dark:text-sky-300" />
                         <span>복사됨</span>
                       </>
                     ) : (
@@ -504,8 +504,8 @@ export const LiveSandbox: React.FC = () => {
                           <span className="font-semibold text-white">live_gemini_agent.py</span>
                           <span className="text-slate-500">· Python 3.12 · {activeModel.name} Backend</span>
                         </div>
-                        <span className="text-emerald-400 font-semibold">
-                          ● Executed ({activeModel.speedTokPerSec} tok/s)
+                        <span className="text-sky-300 font-semibold">
+                          Executed ({activeModel.speedTokPerSec} tok/s)
                         </span>
                       </div>
 
@@ -515,7 +515,7 @@ export const LiveSandbox: React.FC = () => {
                             <div key={i}>{String(i + 1).padStart(2, '0')}</div>
                           ))}
                         </div>
-                        <pre className="text-emerald-400 dark:text-emerald-300 font-mono flex-1 overflow-x-auto whitespace-pre">
+                        <pre className="text-sky-300 dark:text-sky-200 font-mono flex-1 overflow-x-auto whitespace-pre">
                           {currentTab.aiResponseContent}
                         </pre>
                       </div>
@@ -534,8 +534,8 @@ export const LiveSandbox: React.FC = () => {
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-500"
                         />
-                        <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/75 text-[10px] text-sky-300 font-mono border border-white/10 flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/80 text-[10px] text-sky-300 font-mono border border-white/10 flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
                           <span>Imagen 3 Ultra · Seed: 849201 · 1.4s 렌더링</span>
                         </div>
                         <div className="absolute bottom-3 left-3 right-3 px-3 py-1.5 rounded-lg bg-black/80 text-[11px] text-slate-200 font-mono border border-white/10 flex items-center justify-between">

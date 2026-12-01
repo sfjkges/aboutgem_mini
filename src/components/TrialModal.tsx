@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { PRICING_PLANS } from '../data/mockData';
 import { X, CheckCircle2, Sparkles, ShieldCheck, ArrowRight } from 'lucide-react';
 
@@ -17,6 +17,10 @@ export const TrialModal: React.FC<TrialModalProps> = ({
   const [email, setEmail] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isSuccess, setIsSuccess] = useState<boolean>(false);
+
+  useEffect(() => {
+    setSelectedPlanId(initialPlanId);
+  }, [initialPlanId]);
 
   if (!isOpen) return null;
 
@@ -42,18 +46,18 @@ export const TrialModal: React.FC<TrialModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 dark:bg-black/80 backdrop-blur-md">
-      <div className="bg-white dark:bg-[#11141c] border border-slate-200 dark:border-white/10 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-        {/* Close Button */}
+      <div className="bg-white dark:bg-[#0d111d] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative overflow-hidden">
         <button
           onClick={handleReset}
-          className="absolute top-5 right-5 w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="모달 닫기"
+          className="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
 
         {!isSuccess ? (
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-2">
+            <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-sky-300 uppercase tracking-wider mb-2">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Google AI 구독 활성화</span>
             </div>
@@ -65,7 +69,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
               첫 30일간 ₩0원으로 모든 플래그십 기능을 사용해 보세요. 무료 체험 중 언제든 클릭 한 번으로 위약금 없이 해지 가능합니다.
             </p>
 
-            {/* Plan Selector Radio Pill Strip */}
+            {/* Plan Selector Pills */}
             <div className="grid grid-cols-2 gap-2 mb-6">
               {PRICING_PLANS.map((plan) => (
                 <button
@@ -74,8 +78,8 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                   onClick={() => setSelectedPlanId(plan.id)}
                   className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                     selectedPlanId === plan.id
-                      ? 'bg-blue-50 dark:bg-blue-600/15 border-blue-600 dark:border-blue-500 text-blue-900 dark:text-white font-medium'
-                      : 'bg-slate-50 dark:bg-white/[0.02] border-slate-200 dark:border-white/[0.06] text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.05]'
+                      ? 'bg-[#e0f2fe] dark:bg-sky-950/50 border-blue-500 dark:border-sky-400 text-blue-950 dark:text-white font-medium'
+                      : 'bg-slate-50 dark:bg-white/[0.02] border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.05]'
                   }`}
                 >
                   <div className="text-xs font-bold">{plan.name}</div>
@@ -89,7 +93,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
             </div>
 
             {/* Key plan summary banner */}
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06] mb-6 space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] mb-6 space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
               <div className="flex items-center justify-between">
                 <span>클라우드 저장소:</span>
                 <strong className="text-slate-900 dark:text-white font-semibold">
@@ -98,13 +102,13 @@ export const TrialModal: React.FC<TrialModalProps> = ({
               </div>
               <div className="flex items-center justify-between">
                 <span>컨텍스트 윈도우:</span>
-                <strong className="text-indigo-600 dark:text-indigo-300 font-mono">
+                <strong className="text-indigo-600 dark:text-violet-300 font-mono">
                   {currentPlan.contextWindow}
                 </strong>
               </div>
               <div className="flex items-center justify-between">
                 <span>첫 30일 결제 금액:</span>
-                <strong className="text-emerald-600 dark:text-emerald-400 font-bold">₩0 (무료)</strong>
+                <strong className="text-blue-600 dark:text-sky-300 font-bold">₩0 (무료)</strong>
               </div>
             </div>
 
@@ -125,21 +129,21 @@ export const TrialModal: React.FC<TrialModalProps> = ({
               </div>
 
               <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <ShieldCheck className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400 shrink-0" />
                 <span>체험 기간 종료 3일 전 이메일로 자동 안내해 드립니다.</span>
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 px-4 rounded-full text-xs font-bold text-white bg-black hover:bg-neutral-800 shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 active:scale-98"
+                className="w-full py-3.5 px-4 rounded-full text-xs font-bold text-white bg-black dark:bg-[#c4b5fd] dark:text-black hover:bg-slate-800 dark:hover:bg-[#ddd6fe] shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <span>연결 중...</span>
                 ) : (
                   <>
                     <span>1개월 무료 혜택 즉시 활성화</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-white" />
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </>
                 )}
               </button>
@@ -147,7 +151,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
           </div>
         ) : (
           <div className="text-center py-6 space-y-4">
-            <div className="w-14 h-14 mx-auto rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <div className="w-14 h-14 mx-auto rounded-full bg-[#e0f2fe] dark:bg-sky-500/15 border border-[#bae6fd] dark:border-sky-400/30 text-blue-600 dark:text-sky-300 flex items-center justify-center">
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <h3 className="text-xl font-bold text-slate-900 dark:text-white">
@@ -159,7 +163,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
             <div className="pt-4">
               <button
                 onClick={handleReset}
-                className="px-6 py-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.08] hover:bg-slate-200 dark:hover:bg-white/[0.15] text-xs font-semibold text-slate-800 dark:text-white transition-colors cursor-pointer"
+                className="px-6 py-2.5 rounded-full bg-slate-100 dark:bg-white/[0.08] hover:bg-slate-200 dark:hover:bg-white/[0.15] text-xs font-semibold text-slate-800 dark:text-white transition-colors cursor-pointer"
               >
                 확인 및 닫기
               </button>

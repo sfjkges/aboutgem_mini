@@ -21,8 +21,11 @@ export interface GeminiModelSpec {
   outputPricePer1M: number | null;
   roleTitle: string;
   description: string;
+  // Calm pastel sky/blue/lavender spectrum for 2D UI & Benchmark track
   color: string;
   glowColor: string;
+  // Full multi-spectrum color strictly reserved for inside Three.js 3D scene
+  color3d: string;
   badgeText: string;
   isLegacy?: boolean;
 }
@@ -43,8 +46,9 @@ export const GEMINI_MODELS: readonly GeminiModelSpec[] = [
     roleTitle: '실사용 1티어 올라운더',
     description:
       '압도적인 지능(61점)과 최상급 에이전트 코딩(65.2%), 빠른 응답 속도(115 tok/s)를 모두 갖춘 4세대 주력 올라운더 모델',
-    color: '#00f5d4',
-    glowColor: 'rgba(0, 245, 212, 0.55)',
+    color: '#7dd3fc',
+    glowColor: 'rgba(125, 211, 252, 0.55)',
+    color3d: '#00f5d4',
     badgeText: '1티어 올라운더',
   },
   {
@@ -62,8 +66,9 @@ export const GEMINI_MODELS: readonly GeminiModelSpec[] = [
     roleTitle: '초장문·고난도 심층 연구원',
     description:
       '장문 맥락 이해도 최고 기록(96.2%)과 깊은 추론 밀도로 방대한 논문·풀스택 레포지토리를 완벽히 해석하는 연구 특화 모델',
-    color: '#c084fc',
-    glowColor: 'rgba(192, 132, 252, 0.55)',
+    color: '#c4b5fd',
+    glowColor: 'rgba(196, 181, 253, 0.55)',
+    color3d: '#c084fc',
     badgeText: '딥리서치 특화',
   },
   {
@@ -83,8 +88,9 @@ export const GEMINI_MODELS: readonly GeminiModelSpec[] = [
     roleTitle: '초고속 보급형',
     description:
       '170 tok/s의 경이로운 출력 속도와 절반 수준의 초저비용($1.5/$7.5)으로 일상 업무와 실시간 대화를 순식간에 처리하는 모델',
-    color: '#4ade80',
-    glowColor: 'rgba(74, 222, 128, 0.55)',
+    color: '#93c5fd',
+    glowColor: 'rgba(147, 197, 253, 0.55)',
+    color3d: '#4ade80',
     badgeText: '초고속 · 가성비',
   },
   {
@@ -102,8 +108,9 @@ export const GEMINI_MODELS: readonly GeminiModelSpec[] = [
     roleTitle: '초기 4세대 모델',
     description:
       'Gemini 4 세대 아키텍처의 포문을 연 초기 모델. 안정적인 추론과 장문 처리 성능으로 4세대 생태계 전환의 기준을 제시',
-    color: '#fbbf24',
-    glowColor: 'rgba(251, 191, 36, 0.5)',
+    color: '#a5b4fc',
+    glowColor: 'rgba(165, 180, 252, 0.5)',
+    color3d: '#fbbf24',
     badgeText: '초기 4세대',
   },
   {
@@ -123,6 +130,7 @@ export const GEMINI_MODELS: readonly GeminiModelSpec[] = [
       '4세대 아키텍처 도입 이전의 3세대 기준 모델. 에이전트 코딩(2.5%)과 장문 맥락(45.0%)에서 4세대 대비 세대 격차를 보여주는 비교 지표',
     color: '#94a3b8',
     glowColor: 'rgba(148, 163, 184, 0.45)',
+    color3d: '#94a3b8',
     badgeText: '전 세대 레거시',
     isLegacy: true,
   },

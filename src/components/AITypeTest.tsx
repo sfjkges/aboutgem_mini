@@ -100,18 +100,18 @@ export const AITypeTest: React.FC<AITypeTestProps> = ({
   };
 
   return (
-    <section id="test" className="py-20 relative px-4 sm:px-6">
-      <div className="max-w-5xl mx-auto rounded-[32px] bg-[#c5b0f4] text-black p-6 sm:p-12 border border-black/10 shadow-sm relative overflow-hidden">
+    <section className="py-12 sm:py-16 relative px-4 sm:px-6">
+      <div className="max-w-5xl mx-auto rounded-[32px] bg-[#ede9fe] dark:bg-[#131127] text-slate-950 dark:text-white p-6 sm:p-12 border border-[#ddd6fe] dark:border-violet-500/30 shadow-sm relative overflow-hidden transition-colors">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black text-white font-figma-mono text-[11px] font-medium tracking-wider mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-white" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black dark:bg-[#c4b5fd] text-white dark:text-black font-figma-mono text-[11px] font-medium tracking-wider mb-3">
+            <Sparkles className="w-3.5 h-3.5" />
             <span>GBTI DIAGNOSTIC · AI PSYCHOLOGY</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-black tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-tight">
             당신의 GBTI (젬비티아이) 유형은?
           </h2>
-          <p className="text-neutral-800 text-sm sm:text-base mt-2 font-normal" style={{ textWrap: 'balance' }}>
+          <p className="text-slate-700 dark:text-slate-300 text-sm sm:text-base mt-2 font-normal" style={{ textWrap: 'balance' }}>
             성격, 작업 스타일, 데이터 저장 습관까지 분석해 딱 맞는 <strong>추천 요금제</strong>와 <strong>구글 기능 120% 뽕뽑기 치트키</strong>를 처방해 드립니다.
           </p>
         </div>
@@ -263,31 +263,31 @@ export const AITypeTest: React.FC<AITypeTestProps> = ({
                 </p>
 
                 <div className="grid grid-cols-2 gap-3 mt-4 text-xs">
-                  <div className="p-3.5 rounded-xl bg-[#c8e6cd]/60 border border-black/10 text-black">
-                    <span className="text-neutral-600 block text-[11px] mb-0.5">환상의 파트너</span>
-                    <strong className="text-black font-bold text-xs sm:text-sm">
+                  <div className="p-3.5 rounded-xl bg-[#e0f2fe] border border-[#bae6fd] text-slate-950">
+                    <span className="text-sky-800 block text-[11px] font-semibold mb-0.5">환상의 파트너</span>
+                    <strong className="text-slate-950 font-bold text-xs sm:text-sm">
                       {resultPersona.compatibilityBest}
                     </strong>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-[#efd4d4]/60 border border-black/10 text-black">
-                    <span className="text-neutral-600 block text-[11px] mb-0.5">파멸의 상극</span>
-                    <strong className="text-black font-bold text-xs sm:text-sm">
+                  <div className="p-3.5 rounded-xl bg-[#ede9fe] border border-[#ddd6fe] text-slate-950">
+                    <span className="text-violet-800 block text-[11px] font-semibold mb-0.5">보완이 필요한 상극</span>
+                    <strong className="text-slate-950 font-bold text-xs sm:text-sm">
                       {resultPersona.compatibilityWorst}
                     </strong>
                   </div>
                 </div>
               </div>
 
-              {/* Recommended Subscription & Matched Gemini 4 Model Banner in Figma Cream Ground */}
+              {/* Recommended Subscription & Matched Gemini 4 Model Banner in Pastel Sky-Blue */}
               {(() => {
                 const matchedModelId =
                   GBTI_MODEL_MAPPING[resultPersona.id] || resultPersona.recommendedModelId;
                 const matchedModel = getGeminiModelById(matchedModelId);
                 return (
-                  <div className="py-6 border-b border-neutral-200 flex flex-col gap-5 bg-[#f4ecd6] -mx-6 sm:-mx-10 px-6 sm:px-10 border-t border-black/5">
+                  <div className="py-6 border-b border-neutral-200 flex flex-col gap-5 bg-[#e0f2fe]/70 -mx-6 sm:-mx-10 px-6 sm:px-10 border-t border-sky-200">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div>
-                        <span className="font-figma-mono text-[11px] font-bold text-neutral-600 uppercase tracking-wider block mb-1">
+                        <span className="font-figma-mono text-[11px] font-bold text-sky-900 uppercase tracking-wider block mb-1">
                           RECOMMENDED PLAN & GEMINI 4 ENGINE
                         </span>
                         <div className="text-xl font-bold text-black flex flex-wrap items-center gap-2">
@@ -337,33 +337,33 @@ export const AITypeTest: React.FC<AITypeTestProps> = ({
               {/* Cheat Codes: 구글 기능 120% 뽑아먹기 비법 */}
               <div className="pt-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-purple-500 dark:text-purple-400" />
+                  <h4 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-violet-600" />
                     <span>이 요금제에서 구글 기능 120% 뽑아먹는 치트키</span>
                   </h4>
-                  <span className="text-xs text-slate-500 dark:text-slate-400">실전 꿀팁 3선</span>
+                  <span className="text-xs text-slate-500">실전 꿀팁 3선</span>
                 </div>
 
                 <div className="space-y-3.5">
                   {resultPersona.cheatCodes.map((cheat, idx) => (
                     <div
                       key={idx}
-                      className="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] space-y-2"
+                      className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-blue-600 dark:text-blue-300 font-mono flex items-center gap-1.5">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-blue-500 dark:text-blue-400" />
+                        <span className="text-xs font-bold text-blue-700 font-mono flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
                           {cheat.toolName}
                         </span>
-                        <span className="text-[11px] text-slate-400 dark:text-slate-500">
+                        <span className="text-[11px] text-slate-400">
                           치트키 0{idx + 1}
                         </span>
                       </div>
-                      <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-200">
+                      <p className="text-xs sm:text-sm font-semibold text-slate-900">
                         {cheat.action}
                       </p>
-                      <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-black/50 border border-slate-200 dark:border-white/[0.04] text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-normal">
-                        💡 <strong className="text-purple-600 dark:text-purple-300">실전 활용법:</strong>{' '}
+                      <div className="p-2.5 rounded-lg bg-[#ede9fe]/60 border border-[#ddd6fe] text-xs text-slate-700 leading-relaxed font-normal">
+                        <strong className="text-violet-800">실전 활용법:</strong>{' '}
                         {cheat.proTip}
                       </div>
                     </div>
@@ -372,17 +372,17 @@ export const AITypeTest: React.FC<AITypeTestProps> = ({
               </div>
 
               {/* Bridge to Pricing Section: "이런 요금들은 어때요?" */}
-              <div className="mt-8 p-6 rounded-2xl bg-gradient-to-r from-blue-100/70 via-purple-100/70 to-indigo-100/70 dark:from-blue-950/60 dark:via-purple-950/60 dark:to-indigo-950/60 border border-purple-300 dark:border-purple-500/30 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+              <div className="mt-8 p-6 rounded-2xl bg-gradient-to-r from-[#e0f2fe] via-[#dbeafe] to-[#ede9fe] border border-[#bfdbfe] flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
                 <div>
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wider mb-1">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-blue-700 uppercase tracking-wider mb-1">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>GBTI 결과 맞춤 플랜</span>
                   </div>
-                  <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-1.5">
+                  <h4 className="text-xl font-bold text-slate-900 mb-1.5">
                     이런 요금들은 어때요?
                   </h4>
-                  <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed max-w-lg">
-                    당신의 작업 스타일에 최적화된 <strong className="text-blue-700 dark:text-white underline">{resultPersona.recommendedPlanName}</strong>을 비롯해, 구글의 전체 요금제(Free · Plus · Pro · Ultra)를 아래 비교표에서 바로 확인해 보세요!
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-lg">
+                    당신의 작업 스타일에 최적화된 <strong className="text-blue-800 underline">{resultPersona.recommendedPlanName}</strong>을 비롯해, 구글의 전체 요금제(Free · Plus · Pro · Ultra)를 아래 비교표에서 바로 확인해 보세요!
                   </p>
                 </div>
                 <button
@@ -393,7 +393,7 @@ export const AITypeTest: React.FC<AITypeTestProps> = ({
                       onOpenTrial(resultPersona.recommendedPlanId);
                     }
                   }}
-                  className="px-6 py-3.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-full shadow-lg shadow-blue-600/30 transition-all transform hover:-translate-y-0.5 flex items-center gap-2 whitespace-nowrap cursor-pointer shrink-0"
+                  className="px-6 py-3.5 text-xs font-bold text-white bg-black hover:bg-slate-800 rounded-full shadow-md transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer shrink-0"
                 >
                   <span>이런 요금들은 어때요? 비교표 보기</span>
                   <ArrowRight className="w-4 h-4" />
@@ -401,10 +401,10 @@ export const AITypeTest: React.FC<AITypeTestProps> = ({
               </div>
 
               {/* Share and Restart actions */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mt-8 pt-6 border-t border-white/[0.08]">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mt-8 pt-6 border-t border-slate-200">
                 <button
                   onClick={handleReset}
-                  className="w-full sm:w-auto px-4 py-2 text-xs text-slate-400 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full sm:w-auto px-4 py-2 text-xs text-slate-600 hover:text-black bg-slate-100 hover:bg-slate-200 rounded-full transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>테스트 다시하기</span>
@@ -413,7 +413,7 @@ export const AITypeTest: React.FC<AITypeTestProps> = ({
                 <div className="flex items-center gap-2 w-full sm:w-auto">
                   <button
                     onClick={() => setShowCatalogModal(true)}
-                    className="w-full sm:w-auto px-4 py-2 text-xs text-slate-300 hover:text-white bg-white/[0.05] rounded-lg border border-white/10 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full sm:w-auto px-4 py-2 text-xs text-slate-700 hover:text-black bg-slate-100 hover:bg-slate-200 rounded-full border border-slate-200 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
                     <span>전체 10개 유형 도감</span>
@@ -421,7 +421,7 @@ export const AITypeTest: React.FC<AITypeTestProps> = ({
 
                   <button
                     onClick={handleCopyShare}
-                    className="w-full sm:w-auto px-4 py-2 text-xs font-semibold text-white bg-purple-600 hover:bg-purple-500 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-purple-600/30"
+                    className="w-full sm:w-auto px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-full transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
                   >
                     {copiedLink ? (
                       <>
@@ -505,7 +505,7 @@ export const AITypeTest: React.FC<AITypeTestProps> = ({
                           {selectedCatalogPersona.recommendedPlanName}
                         </div>
                       </div>
-                      <div className="text-xs font-mono px-2.5 py-1 rounded-full bg-white/10 text-emerald-300 border border-white/10">
+                      <div className="text-xs font-mono px-2.5 py-1 rounded-full bg-white/10 text-sky-300 border border-white/10">
                         {getGeminiModelById(GBTI_MODEL_MAPPING[selectedCatalogPersona.id] || selectedCatalogPersona.recommendedModelId).name} · {getGeminiModelById(GBTI_MODEL_MAPPING[selectedCatalogPersona.id] || selectedCatalogPersona.recommendedModelId).speedTokPerSec} tok/s
                       </div>
                     </div>

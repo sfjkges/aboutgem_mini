@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDown, CreditCard, Sparkles, Quote } from 'lucide-react';
+import { ArrowDown, CreditCard, Quote } from 'lucide-react';
 
 interface TopRegretPrologueProps {
   onOpenTrial: (planId?: string) => void;
@@ -44,50 +44,42 @@ export const TopRegretPrologue: React.FC<TopRegretPrologueProps> = ({
   onScrollToPricing,
 }) => {
   return (
-    <section className="relative pt-24 sm:pt-28 pb-20 bg-[#07090e] text-white border-b border-blue-900/30 overflow-hidden">
-      {/* Background ambient lighting */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 bg-blue-600/10 blur-[120px] pointer-events-none rounded-full" />
-      <div className="absolute top-1/3 left-10 w-72 h-72 bg-sky-500/10 blur-[100px] pointer-events-none rounded-full" />
-      <div className="absolute top-2/3 right-10 w-80 h-80 bg-indigo-600/10 blur-[110px] pointer-events-none rounded-full" />
-
-      <div className="max-w-4xl mx-auto px-5 sm:px-6 relative z-10">
-        {/* 5 Vertical Scrollable Regret Stories with alternating left/right staggered alignment and expanded spacing */}
-        <div className="space-y-16 sm:space-y-24 md:space-y-28">
+    <section className="relative pt-10 pb-20 bg-white dark:bg-[#000000] text-black dark:text-white transition-colors overflow-hidden">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+        {/* 5 Vertical Scrollable Regret Stories with alternating left/right staggered alignment */}
+        <div className="space-y-12 sm:space-y-20">
           {REGRET_STORIES.map((story, idx) => {
             const isRight = idx % 2 === 1;
             return (
               <div
                 key={idx}
-                className={`group relative p-6 sm:p-8 rounded-2xl bg-[#0d121c]/90 border border-sky-500/20 hover:border-sky-400/40 shadow-xl shadow-black/40 transition-all duration-300 w-full max-w-2xl ${
+                className={`group relative p-6 sm:p-8 rounded-2xl bg-[#0a1020] text-white border border-sky-400/25 hover:border-sky-300/50 shadow-xl shadow-slate-900/15 dark:shadow-black/50 transition-all duration-300 w-full max-w-2xl ${
                   isRight ? 'ml-auto sm:translate-x-2' : 'mr-auto sm:-translate-x-2'
                 }`}
               >
                 {/* Card Header Tag & Sequence Number */}
-                <div className="flex items-center justify-between gap-3 mb-3 pb-3 border-b border-white/[0.06]">
-                  <span className="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30">
+                <div className="flex items-center justify-between gap-3 mb-3 pb-3 border-b border-white/[0.08]">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30">
                     {story.tag}
                   </span>
-                  <span className="text-xs font-mono text-sky-400/80 font-bold">
+                  <span className="text-xs font-mono text-violet-300 font-bold">
                     고백 #{idx + 1}
                   </span>
                 </div>
 
-                {/* Quote Mark & Content */}
+                {/* Quote Mark & Content (밝은 파란 글씨 + 하얀 글씨) */}
                 <div className="relative">
                   <Quote className="w-8 h-8 text-sky-400/20 absolute -top-1 -left-1 pointer-events-none" />
 
                   <div className="pl-4 sm:pl-6 space-y-2.5">
-                    {/* 밝은 파란 글씨 하이라이트 */}
                     <h3 className="font-handwriting text-xl sm:text-2xl md:text-3xl text-sky-300 font-bold tracking-wide leading-snug">
                       {story.highlight}
                     </h3>
 
-                    {/* 하얀 글씨 상세 대사 */}
                     <p className="font-handwriting text-lg sm:text-2xl md:text-[26px] text-white font-normal leading-relaxed tracking-wide">
                       {story.quote}
                     </p>
 
-                    {/* 작성자 정보 (밝은 파란/하늘색 톤) */}
                     <div className="pt-2 text-xs sm:text-sm text-sky-200/90 font-medium">
                       {story.author}
                     </div>
@@ -98,45 +90,45 @@ export const TopRegretPrologue: React.FC<TopRegretPrologueProps> = ({
           })}
         </div>
 
-        {/* Figma Oversized Color-Block Section (Lime ground) for Provocative Challenge */}
-        <div className="mt-16 sm:mt-20 p-8 sm:p-12 rounded-[28px] bg-[#dceeb1] text-black border border-black/10 text-center shadow-lg relative overflow-hidden">
+        {/* Calm Pastel Sky & Lavender Challenge Block */}
+        <div className="mt-14 sm:mt-16 p-8 sm:p-12 rounded-[28px] bg-gradient-to-br from-[#e0f2fe] via-[#dbeafe] to-[#ede9fe] dark:from-[#0f1c36] dark:via-[#151836] dark:to-[#1e183a] text-slate-950 dark:text-white border border-[#bae6fd] dark:border-indigo-500/30 text-center shadow-lg relative overflow-hidden">
           <div className="relative z-10 space-y-4 max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black text-white font-figma-mono text-[11px] font-medium tracking-wider">
-              <span>⚠️ SYSTEM NOTICE · TIME & MONEY RECOVERY</span>
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-900 dark:bg-white/15 text-white font-figma-mono text-[11px] font-medium tracking-wider">
+              <span>SYSTEM NOTICE · TIME & MONEY RECOVERY</span>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-black tracking-tight leading-tight">
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
               “아직도 당신에게 맞지 않는 요금제 써서 <br />
-              <span className="underline decoration-black/40 underline-offset-8">
+              <span className="underline decoration-indigo-500/50 dark:decoration-sky-300/60 underline-offset-8">
                 고생하고 돈 버리실 겁니까?
               </span>”
             </h3>
 
-            <p className="text-sm sm:text-base text-neutral-800 leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-normal">
               더 이상 잘못된 선택으로 고통받지 마세요. <br className="hidden sm:inline" />
               첫 달 0원으로 당신의 일상과 업무에 딱 맞는 구글 공식 요금제를 지금 바로 결제하고 시작하세요.
             </p>
 
-            {/* Figma Pill Buttons (button-primary & button-secondary) */}
+            {/* Primary & Secondary Pills */}
             <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
               <button
                 onClick={() => onOpenTrial('pro')}
-                className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-black text-white hover:bg-neutral-800 font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-black dark:bg-[#c4b5fd] text-white dark:text-black hover:bg-slate-800 dark:hover:bg-[#ddd6fe] font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
               >
-                <CreditCard className="w-4 h-4 text-white" />
+                <CreditCard className="w-4 h-4" />
                 <span>지금 1개월 무료로 요금제 결제하기 (₩0원)</span>
               </button>
 
               <button
                 onClick={onScrollToPricing}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white text-black border border-black/20 hover:border-black font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white dark:bg-white/10 text-slate-900 dark:text-white border border-slate-300 dark:border-white/20 hover:border-blue-600 dark:hover:border-sky-300 font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <span>내게 맞는 요금제 둘러보기</span>
-                <ArrowDown className="w-3.5 h-3.5 text-black" />
+                <ArrowDown className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            <div className="pt-2 text-[11px] text-neutral-700 font-medium flex flex-wrap items-center justify-center gap-3">
+            <div className="pt-2 text-[11px] text-slate-700 dark:text-slate-300 font-medium flex flex-wrap items-center justify-center gap-3">
               <span>✓ 첫 30일 ₩0원 무료</span>
               <span aria-hidden="true">·</span>
               <span>✓ 클릭 한 번으로 위약금 없이 즉시 해지 가능</span>

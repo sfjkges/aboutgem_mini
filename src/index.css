@@ -6,18 +6,17 @@
   --color-figma-primary: #000000;
   --color-figma-ink: #000000;
   --color-figma-canvas: #ffffff;
-  --color-figma-hairline: #e6e6e6;
-  --color-figma-hairline-soft: #f1f1f1;
-  --color-figma-surface: #f7f7f5;
-  --color-block-lime: #dceeb1;
-  --color-block-lilac: #c5b0f4;
-  --color-block-cream: #f4ecd6;
-  --color-block-pink: #efd4d4;
-  --color-block-mint: #c8e6cd;
-  --color-block-coral: #f3c9b6;
-  --color-block-navy: #1f1d3d;
-  --color-accent-magenta: #ff3d8b;
-  --color-semantic-success: #1ea64a;
+  --color-figma-hairline: #e2e8f0;
+  --color-figma-hairline-soft: #f1f5f9;
+  --color-figma-surface: #f8fafc;
+  --color-pastel-sky: #e0f2fe;
+  --color-pastel-blue: #dbeafe;
+  --color-pastel-lavender: #ede9fe;
+  --color-pastel-periwinkle: #c4b5fd;
+  --color-pastel-indigo: #e0e7ff;
+  --color-accent-sky: #7dd3fc;
+  --color-accent-blue: #60a5fa;
+  --color-accent-lavender: #a78bfa;
 }
 
 @layer base {

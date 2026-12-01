@@ -61,7 +61,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   const isCurrentGbti = activeRecommendId === currentPlan.id;
 
   return (
-    <section id="pricing" className="py-20 relative">
+    <section className="py-10 sm:py-14 relative">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header & Title with Figma Mono Eyebrow */}
         <div className="text-center max-w-3xl mx-auto mb-10">
@@ -98,7 +98,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 }`}
               >
                 <span>연간 결제</span>
-                <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-[#1ea64a]/20 text-[#1ea64a] font-bold">
+                <span className="px-2 py-0.5 rounded-full text-[10px] bg-[#dbeafe] dark:bg-sky-500/20 text-blue-800 dark:text-sky-300 font-bold">
                   20% 할인
                 </span>
               </button>
@@ -207,11 +207,11 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             >
               {/* Badge */}
               {isCurrentGbti ? (
-                <div className="inline-block px-3.5 py-1 rounded-full bg-[#c5b0f4] text-black text-xs font-bold tracking-tight mb-4">
-                  🎯 당신의 GBTI 맞춤 추천 요금제
+                <div className="inline-block px-3.5 py-1 rounded-full bg-[#c4b5fd] text-black text-xs font-bold tracking-tight mb-4">
+                  당신의 GBTI 맞춤 추천 요금제
                 </div>
               ) : currentPlan.badge ? (
-                <div className="inline-block px-3.5 py-1 rounded-full bg-[#dceeb1] text-black text-xs font-bold tracking-tight mb-4">
+                <div className="inline-block px-3.5 py-1 rounded-full bg-[#bae6fd] text-slate-950 text-xs font-bold tracking-tight mb-4">
                   {currentPlan.badge}
                 </div>
               ) : null}
@@ -236,7 +236,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                     )}
                   </div>
                   {isAnnual && currentPrice > 0 && (
-                    <div className="text-[11px] text-[#1ea64a] font-semibold">
+                    <div className="text-[11px] text-blue-600 dark:text-sky-300 font-semibold">
                       연간 결제 20% 절감
                     </div>
                   )}
@@ -273,7 +273,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {currentPlan.features.map((feat, i) => (
                     <div key={i} className="flex items-start gap-2 text-xs text-neutral-700 dark:text-neutral-300">
-                      <Check className="w-3.5 h-3.5 text-[#1ea64a] shrink-0 mt-0.5" />
+                      <Check className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400 shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -332,11 +332,11 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   }`}
                 >
                   {isGbtiRecommended ? (
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#c5b0f4] text-black text-[11px] font-bold shadow-md whitespace-nowrap">
-                      🎯 GBTI 맞춤 추천 플랜
+                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#c4b5fd] text-black text-[11px] font-bold shadow-md whitespace-nowrap">
+                      GBTI 맞춤 추천 플랜
                     </div>
                   ) : isFeatured ? (
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#dceeb1] text-black text-[11px] font-bold shadow-md whitespace-nowrap">
+                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#bae6fd] text-slate-950 text-[11px] font-bold shadow-md whitespace-nowrap">
                       가장 인기 · 1개월 무료 체험
                     </div>
                   ) : null}
@@ -357,7 +357,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                         )}
                       </div>
                       {isAnnual && price > 0 && (
-                        <div className="text-[11px] text-[#1ea64a] mt-1 font-semibold">
+                        <div className="text-[11px] text-blue-600 dark:text-sky-300 mt-1 font-semibold">
                           정가 ₩{plan.monthlyPrice.toLocaleString()} 대비 20% 절감
                         </div>
                       )}
@@ -390,7 +390,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                       </div>
                       {plan.features.map((feat, i) => (
                         <div key={i} className="flex items-start gap-2 text-xs text-neutral-700 dark:text-neutral-300 leading-snug">
-                          <Check className="w-3.5 h-3.5 text-[#1ea64a] shrink-0 mt-0.5" />
+                          <Check className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400 shrink-0 mt-0.5" />
                           <span>{feat}</span>
                         </div>
                       ))}

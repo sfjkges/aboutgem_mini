@@ -1049,12 +1049,13 @@ export const GeminiTechArena: React.FC = () => {
         });
       } else if (st.concept === 'turbine') {
         const model = getGeminiModelById(st.turbineModelId);
-        corePointLight.color.set(model.color);
-        accentShroudMat.color.set(model.color);
-        accentShroudMat.emissive.set(model.color);
-        bladeMat.color.set(model.color);
-        bladeMat.emissive.set(model.color);
-        airMat.color.set(model.color);
+        const c3d = model.color3d;
+        corePointLight.color.set(c3d);
+        accentShroudMat.color.set(c3d);
+        accentShroudMat.emissive.set(c3d);
+        bladeMat.color.set(c3d);
+        bladeMat.emissive.set(c3d);
+        airMat.color.set(c3d);
 
         const rpmFactor = model.speedTokPerSec / 40; // 1x at 40 tok/s, 4.25x at 170 tok/s
         rotorGroup.rotation.z -= 0.025 * rpmFactor;
@@ -1224,7 +1225,7 @@ export const GeminiTechArena: React.FC = () => {
         const pulse = 0.55 + Math.sin(now * 0.007) * 0.3;
 
         ctx.save();
-        ctx.strokeStyle = `rgba(244, 63, 94, ${pulse})`;
+        ctx.strokeStyle = `rgba(165, 180, 252, ${pulse})`;
         ctx.lineWidth = 2;
         ctx.setLineDash([6, 5]);
         ctx.beginPath();
@@ -1236,7 +1237,7 @@ export const GeminiTechArena: React.FC = () => {
         ctx.font = '700 10px Pretendard, sans-serif';
         const tw = ctx.measureText(labelText).width + 16;
         const lx = Math.min(width - tw - 10, Math.max(leftPad, legacyX - tw / 2));
-        ctx.fillStyle = '#e11d48';
+        ctx.fillStyle = '#6366f1';
         ctx.beginPath();
         ctx.roundRect(lx, height - 24, tw, 18, 9);
         ctx.fill();
@@ -1290,21 +1291,21 @@ export const GeminiTechArena: React.FC = () => {
 
           const badgeX = leftPad + trackWidth * 0.56;
           ctx.setLineDash([]);
-          ctx.fillStyle = 'rgba(74, 222, 128, 0.16)';
-          ctx.strokeStyle = 'rgba(74, 222, 128, 0.5)';
+          ctx.fillStyle = 'rgba(125, 211, 252, 0.16)';
+          ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
           ctx.lineWidth = 1.2;
           ctx.beginPath();
           ctx.roundRect(badgeX - 62, cy - 12, 124, 24, 12);
           ctx.fill();
           ctx.stroke();
 
-          ctx.fillStyle = '#86efac';
+          ctx.fillStyle = '#bae6fd';
           ctx.font = '700 11px Pretendard, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText('상위권 비공개', badgeX, cy);
 
-          ctx.fillStyle = '#86efac';
+          ctx.fillStyle = '#bae6fd';
           ctx.font = '700 11px Pretendard, sans-serif';
           ctx.textAlign = 'right';
           ctx.fillText('상위권 비공개', width - 14, cy);
@@ -1433,14 +1434,13 @@ export const GeminiTechArena: React.FC = () => {
 
   return (
     <section
-      id="tech-arena"
-      className="py-20 sm:py-24 relative px-4 sm:px-6 bg-white dark:bg-[#000000] transition-colors"
+      className="py-10 sm:py-14 relative px-4 sm:px-6 bg-white dark:bg-[#000000] transition-colors"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 font-figma-mono text-xs text-neutral-500 dark:text-neutral-400 mb-3 tracking-widest uppercase">
-            <Cpu className="w-3.5 h-3.5 text-black dark:text-white" />
+          <div className="inline-flex items-center gap-2 font-figma-mono text-xs text-sky-700 dark:text-sky-300 mb-3 tracking-widest uppercase">
+            <Cpu className="w-3.5 h-3.5 text-sky-500 dark:text-sky-400" />
             <span>GEMINI 4 REAL-TIME THREE.JS ARENA</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-black dark:text-white tracking-tight leading-tight">
@@ -1454,7 +1454,7 @@ export const GeminiTechArena: React.FC = () => {
           </p>
 
           {/* Primary 2-Tab Switcher Pills */}
-          <div className="mt-8 inline-flex flex-wrap justify-center items-center p-1.5 rounded-full bg-[#f7f7f5] dark:bg-neutral-900 border border-[#e6e6e6] dark:border-neutral-800 gap-1">
+          <div className="mt-8 inline-flex flex-wrap justify-center items-center p-1.5 rounded-full bg-sky-50/70 dark:bg-neutral-900 border border-sky-200/70 dark:border-neutral-800 gap-1">
             <button
               onClick={() => setArenaTab('cockpit')}
               className={`relative px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-colors flex items-center gap-2 cursor-pointer ${
@@ -1467,7 +1467,7 @@ export const GeminiTechArena: React.FC = () => {
                 <motion.span
                   layoutId="arena-main-tab"
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-black dark:bg-white shadow-sm"
+                  className="absolute inset-0 rounded-full bg-black dark:bg-sky-200 shadow-sm"
                 />
               )}
               <Cpu className="w-4 h-4 relative z-10" />
@@ -1489,7 +1489,7 @@ export const GeminiTechArena: React.FC = () => {
                 <motion.span
                   layoutId="arena-main-tab"
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-black dark:bg-white shadow-sm"
+                  className="absolute inset-0 rounded-full bg-black dark:bg-sky-200 shadow-sm"
                 />
               )}
               <Trophy className="w-4 h-4 relative z-10" />
@@ -1509,14 +1509,14 @@ export const GeminiTechArena: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-              className="rounded-[32px] bg-[#0c0e15] border border-neutral-800 p-5 sm:p-8 text-white shadow-2xl overflow-hidden min-h-[680px] flex flex-col justify-between"
+              className="rounded-[32px] bg-[#0a0f1d] border border-sky-900/50 p-5 sm:p-8 text-white shadow-2xl overflow-hidden min-h-[680px] flex flex-col justify-between"
             >
               {/* 3-Column Cockpit Layout: Left 5 Concepts + Center Three.js Canvas + Right Live Controls */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch flex-1">
                 {/* LEFT COLUMN: 5 Concepts Selector */}
                 <div className="lg:col-span-3 flex flex-col justify-between gap-2.5">
                   <div className="space-y-2">
-                    <div className="font-figma-mono text-[11px] text-neutral-400 tracking-wider uppercase px-1 mb-2">
+                    <div className="font-figma-mono text-[11px] text-sky-300/80 tracking-wider uppercase px-1 mb-2">
                       ENGINE CONCEPTS (5)
                     </div>
                     {CONCEPT_TABS.map((tab) => {
@@ -1527,13 +1527,13 @@ export const GeminiTechArena: React.FC = () => {
                           onClick={() => setConcept(tab.id)}
                           className={`w-full text-left px-4 py-3.5 rounded-2xl border transition-all flex items-center gap-3 cursor-pointer relative overflow-hidden ${
                             active
-                              ? 'bg-[#dceeb1] text-black border-[#dceeb1] shadow-lg'
+                              ? 'bg-gradient-to-r from-[#bae6fd] to-[#ddd6fe] text-black border-[#bae6fd] shadow-lg'
                               : 'bg-white/[0.03] text-neutral-300 border-white/10 hover:bg-white/[0.07] hover:text-white'
                           }`}
                         >
                           <div
                             className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                              active ? 'bg-black text-[#dceeb1]' : 'bg-white/10 text-neutral-200'
+                              active ? 'bg-black text-sky-200' : 'bg-white/10 text-sky-200'
                             }`}
                           >
                             {tab.icon}
@@ -1556,7 +1556,7 @@ export const GeminiTechArena: React.FC = () => {
                   </div>
 
                   <div className="hidden lg:flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-[11px] text-neutral-400">
-                    <Move3d className="w-4 h-4 text-[#00f5d4] shrink-0" />
+                    <Move3d className="w-4 h-4 text-[#7dd3fc] shrink-0" />
                     <span>중앙 3D 코어를 마우스로 드래그해 자유롭게 회전시켜 보세요.</span>
                   </div>
                 </div>
@@ -1568,20 +1568,20 @@ export const GeminiTechArena: React.FC = () => {
                     className="w-full h-full min-h-[440px] lg:min-h-[580px] cursor-grab active:cursor-grabbing"
                   />
 
-                  {/* Solid HUD pills (no backdrop-blur & no animate-pulse per Three.js guidelines) */}
+                  {/* Solid HUD pills */}
                   <div className="pointer-events-none absolute top-3.5 left-3.5 px-3 py-1.5 rounded-full bg-[#0c0e15]/95 border border-white/20 flex items-center gap-2 text-[11px] font-figma-mono">
-                    <span className="w-2 h-2 rounded-full bg-[#00f5d4]" />
+                    <span className="w-2 h-2 rounded-full bg-[#7dd3fc]" />
                     <span className="text-neutral-100">
                       THREE.JS 3D · {CONCEPT_TABS.find((t) => t.id === concept)?.label}
                     </span>
                   </div>
 
                   <div className="pointer-events-none absolute top-3.5 right-3.5 px-3 py-1.5 rounded-full bg-[#0c0e15]/95 border border-white/20 text-[10px] font-figma-mono text-neutral-300 flex items-center gap-1.5">
-                    <Move3d className="w-3.5 h-3.5 text-[#00f5d4]" />
+                    <Move3d className="w-3.5 h-3.5 text-[#7dd3fc]" />
                     <span>DRAG TO ROTATE</span>
                   </div>
 
-                  <div className="pointer-events-none absolute bottom-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-[#0c0e15]/95 border border-[#00f5d4]/40 text-[11px] font-mono font-bold text-[#00f5d4]">
+                  <div className="pointer-events-none absolute bottom-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-[#0c0e15]/95 border border-[#7dd3fc]/40 text-[11px] font-mono font-bold text-[#bae6fd]">
                     {concept === 'context' && `${contextTokensK.toLocaleString()}K TOKENS`}
                     {concept === 'mcp' && (mcpEnabled ? 'MCP 4 NODES SYNCED' : 'MCP STANDBY')}
                     {concept === 'thinking' &&
@@ -1598,7 +1598,7 @@ export const GeminiTechArena: React.FC = () => {
                   {concept === 'context' && (
                     <div className="space-y-5">
                       <div>
-                        <span className="font-figma-mono text-[11px] text-[#00f5d4] tracking-wider block mb-1">
+                        <span className="font-figma-mono text-[11px] text-[#7dd3fc] tracking-wider block mb-1">
                           01 · CONTEXT WINDOW 3D ORBIT
                         </span>
                         <h3 className="text-xl font-bold text-white">
@@ -1612,7 +1612,7 @@ export const GeminiTechArena: React.FC = () => {
                       <div className="p-4 rounded-xl bg-black/45 border border-white/10 space-y-4">
                         <div className="flex items-center justify-between text-xs">
                           <span className="text-neutral-400">활성 컨텍스트 창</span>
-                          <span className="font-mono font-bold text-lg text-[#00f5d4]">
+                          <span className="font-mono font-bold text-lg text-[#bae6fd]">
                             {contextTokensK >= 1000
                               ? `${(contextTokensK / 1000).toFixed(1)}M 토큰`
                               : `${contextTokensK}K 토큰`}
@@ -1626,7 +1626,7 @@ export const GeminiTechArena: React.FC = () => {
                           step={32}
                           value={contextTokensK}
                           onChange={(e) => setContextTokensK(Number(e.target.value))}
-                          className="w-full accent-[#00f5d4] cursor-pointer h-2 bg-neutral-800 rounded-full"
+                          className="w-full accent-[#7dd3fc] cursor-pointer h-2 bg-neutral-800 rounded-full"
                         />
 
                         <div className="flex flex-wrap gap-1.5">
@@ -1636,7 +1636,7 @@ export const GeminiTechArena: React.FC = () => {
                               onClick={() => setContextTokensK(val)}
                               className={`px-3 py-1 rounded-full text-[11px] font-mono cursor-pointer transition-all ${
                                 contextTokensK === val
-                                  ? 'bg-[#00f5d4] text-black font-bold'
+                                  ? 'bg-[#bae6fd] text-black font-bold'
                                   : 'bg-white/5 text-neutral-300 hover:bg-white/15'
                               }`}
                             >
@@ -1666,7 +1666,7 @@ export const GeminiTechArena: React.FC = () => {
                   {concept === 'mcp' && (
                     <div className="space-y-5">
                       <div>
-                        <span className="font-figma-mono text-[11px] text-[#c084fc] tracking-wider block mb-1">
+                        <span className="font-figma-mono text-[11px] text-[#c4b5fd] tracking-wider block mb-1">
                           02 · MODEL CONTEXT PROTOCOL
                         </span>
                         <h3 className="text-xl font-bold text-white">
@@ -1682,7 +1682,7 @@ export const GeminiTechArena: React.FC = () => {
                           <div className="text-sm font-bold text-white flex items-center gap-2">
                             <Radio
                               className={`w-4 h-4 ${
-                                mcpEnabled ? 'text-[#00f5d4]' : 'text-neutral-500'
+                                mcpEnabled ? 'text-[#7dd3fc]' : 'text-neutral-500'
                               }`}
                             />
                             <span>MCP 에이전트 통신</span>
@@ -1695,7 +1695,7 @@ export const GeminiTechArena: React.FC = () => {
                           onClick={() => setMcpEnabled((prev) => !prev)}
                           className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer shrink-0 ${
                             mcpEnabled
-                              ? 'bg-[#00f5d4] text-black shadow-lg shadow-[#00f5d4]/30'
+                              ? 'bg-[#bae6fd] text-black shadow-lg shadow-[#7dd3fc]/25'
                               : 'bg-neutral-800 text-neutral-300 border border-white/15'
                           }`}
                         >
@@ -1705,10 +1705,10 @@ export const GeminiTechArena: React.FC = () => {
 
                       <div className="grid grid-cols-2 gap-2.5 text-xs">
                         {[
-                          { name: '터미널', desc: '셸 명령 & 테스트 실행', color: '#00f5d4' },
-                          { name: '파일', desc: '코드 직접 읽기/쓰기', color: '#c084fc' },
-                          { name: 'DB', desc: 'SQL 스키마 조회', color: '#4ade80' },
-                          { name: '웹', desc: '실시간 문서 크롤링', color: '#fbbf24' },
+                          { name: '터미널', desc: '셸 명령 & 테스트 실행', color: '#7dd3fc' },
+                          { name: '파일', desc: '코드 직접 읽기/쓰기', color: '#93c5fd' },
+                          { name: 'DB', desc: 'SQL 스키마 조회', color: '#c4b5fd' },
+                          { name: '웹', desc: '실시간 문서 크롤링', color: '#a5b4fc' },
                         ].map((node) => (
                           <div
                             key={node.name}
@@ -1738,7 +1738,7 @@ export const GeminiTechArena: React.FC = () => {
                   {concept === 'thinking' && (
                     <div className="space-y-5">
                       <div>
-                        <span className="font-figma-mono text-[11px] text-[#ff3d8b] tracking-wider block mb-1">
+                        <span className="font-figma-mono text-[11px] text-[#c4b5fd] tracking-wider block mb-1">
                           03 · ADAPTIVE THINKING EFFORT
                         </span>
                         <h3 className="text-xl font-bold text-white">
@@ -1758,7 +1758,7 @@ export const GeminiTechArena: React.FC = () => {
                               onClick={() => setThinkingLevel(lvl)}
                               className={`relative py-2.5 rounded-full text-xs font-mono font-bold transition-colors cursor-pointer ${
                                 active
-                                  ? 'bg-[#ff3d8b] text-black'
+                                  ? 'bg-[#c4b5fd] text-black'
                                   : 'bg-white/5 text-neutral-300 hover:bg-white/10'
                               }`}
                             >
@@ -1770,7 +1770,7 @@ export const GeminiTechArena: React.FC = () => {
 
                       <div className="p-4 rounded-xl bg-black/45 border border-white/10 space-y-2">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-mono text-[#ff3d8b] font-bold uppercase">
+                          <span className="font-mono text-[#c4b5fd] font-bold uppercase">
                             {THINKING_CONFIG[thinkingLevel].tokens}
                           </span>
                           <span className="text-neutral-400 font-mono">
@@ -1787,7 +1787,7 @@ export const GeminiTechArena: React.FC = () => {
                   {concept === 'multimodal' && (
                     <div className="space-y-5">
                       <div>
-                        <span className="font-figma-mono text-[11px] text-[#38bdf8] tracking-wider block mb-1">
+                        <span className="font-figma-mono text-[11px] text-[#7dd3fc] tracking-wider block mb-1">
                           04 · NATIVE MULTIMODAL FUSION
                         </span>
                         <h3 className="text-xl font-bold text-white">
@@ -1801,10 +1801,10 @@ export const GeminiTechArena: React.FC = () => {
                       <div className="grid grid-cols-2 gap-2.5">
                         {(
                           [
-                            { key: 'text', label: '텍스트 스트림', color: '#38bdf8' },
-                            { key: 'image', label: '이미지 스트림', color: '#ff3d8b' },
-                            { key: 'audio', label: '오디오 스트림', color: '#a3e635' },
-                            { key: 'video', label: '비디오 스트림', color: '#c084fc' },
+                            { key: 'text', label: '텍스트 스트림', color: '#7dd3fc' },
+                            { key: 'image', label: '이미지 스트림', color: '#93c5fd' },
+                            { key: 'audio', label: '오디오 스트림', color: '#c4b5fd' },
+                            { key: 'video', label: '비디오 스트림', color: '#a5b4fc' },
                           ] as const
                         ).map((ch) => {
                           const on = modalities[ch.key];
@@ -1835,7 +1835,7 @@ export const GeminiTechArena: React.FC = () => {
 
                       <button
                         onClick={() => setFusionBurstTick((t) => t + 1)}
-                        className="w-full py-3 rounded-full bg-white text-black font-bold text-xs hover:bg-[#dceeb1] transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                        className="w-full py-3 rounded-full bg-white text-black font-bold text-xs hover:bg-[#bae6fd] transition-colors flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <Zap className="w-4 h-4" />
                         <span>멀티모달 융합 파동 발사하기</span>
@@ -1846,7 +1846,7 @@ export const GeminiTechArena: React.FC = () => {
                   {concept === 'turbine' && (
                     <div className="space-y-4">
                       <div>
-                        <span className="font-figma-mono text-[11px] text-[#4ade80] tracking-wider block mb-1">
+                        <span className="font-figma-mono text-[11px] text-[#93c5fd] tracking-wider block mb-1">
                           05 · SPEED TURBINE & COST EFFICIENCY
                         </span>
                         <h3 className="text-xl font-bold text-white">
@@ -1941,7 +1941,7 @@ export const GeminiTechArena: React.FC = () => {
                         setArenaTab('benchmark');
                         handleStartRace();
                       }}
-                      className="text-[#dceeb1] hover:underline cursor-pointer"
+                      className="text-[#bae6fd] hover:underline cursor-pointer"
                     >
                       벤치마크 운동회 보기 →
                     </button>
@@ -1959,7 +1959,7 @@ export const GeminiTechArena: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-              className="rounded-[32px] bg-[#0c0e15] border border-neutral-800 p-5 sm:p-8 text-white shadow-2xl overflow-hidden min-h-[680px] flex flex-col justify-between"
+              className="rounded-[32px] bg-[#0a0f1d] border border-sky-900/50 p-5 sm:p-8 text-white shadow-2xl overflow-hidden min-h-[680px] flex flex-col justify-between"
             >
               {/* Discipline Pills + Prominent Top-Right [🏁 레이스 출발] Button */}
               <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -1983,7 +1983,7 @@ export const GeminiTechArena: React.FC = () => {
                           <motion.span
                             layoutId="benchmark-event-pill"
                             transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                            className="absolute inset-0 rounded-full bg-[#c5b0f4]"
+                            className="absolute inset-0 rounded-full bg-[#c4b5fd]"
                           />
                         )}
                         <span className="relative z-10">{ev.label}</span>
@@ -1994,7 +1994,7 @@ export const GeminiTechArena: React.FC = () => {
 
                 <button
                   onClick={handleStartRace}
-                  className="px-5 py-2.5 rounded-full bg-[#dceeb1] text-black hover:bg-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-lg transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-full bg-[#bae6fd] text-black hover:bg-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-lg transition-colors cursor-pointer"
                 >
                   <Flag className="w-4 h-4" />
                   <span>🏁 {isRacing ? '레이스 다시 출발' : '레이스 출발'}</span>
@@ -2007,9 +2007,9 @@ export const GeminiTechArena: React.FC = () => {
                   현재 종목: <strong className="text-white">{activeEvent.label}</strong> —{' '}
                   <span className="text-neutral-400">{activeEvent.subtitle}</span>
                 </div>
-                <div className="inline-flex items-center gap-2 text-[11px] font-mono text-rose-400">
-                  <span className="w-2 h-2 rounded-full bg-rose-500" />
-                  <span>붉은 점선 = Gemini 3.1 Pro 전 세대 한계선</span>
+                <div className="inline-flex items-center gap-2 text-[11px] font-mono text-indigo-300">
+                  <span className="w-2 h-2 rounded-full bg-indigo-400" />
+                  <span>보라 점선 = Gemini 3.1 Pro 전 세대 한계선</span>
                 </div>
               </div>
 
@@ -2032,7 +2032,7 @@ export const GeminiTechArena: React.FC = () => {
                       transition={{ type: 'spring', stiffness: 360, damping: 24 }}
                       className={`p-4 rounded-2xl border transition-colors ${
                         model.isLegacy
-                          ? 'bg-rose-950/20 border-rose-500/30'
+                          ? 'bg-slate-900/60 border-indigo-400/25'
                           : 'bg-white/[0.04] border-white/10 hover:border-white/25'
                       }`}
                     >
@@ -2054,7 +2054,7 @@ export const GeminiTechArena: React.FC = () => {
                       <div className="pt-2 border-t border-white/10 flex items-baseline justify-between">
                         <span className="text-[11px] text-neutral-400">{activeEvent.label}</span>
                         {val === null ? (
-                          <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-300">
+                          <span className="inline-flex items-center gap-1 text-xs font-bold text-sky-300">
                             <Lock className="w-3 h-3" />
                             <span>{note || '상위권 비공개'}</span>
                           </span>
