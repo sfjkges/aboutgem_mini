@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-figma-primary: #000000;
+  --color-figma-ink: #000000;
+  --color-figma-canvas: #ffffff;
+  --color-figma-hairline: #e6e6e6;
+  --color-figma-hairline-soft: #f1f1f1;
+  --color-figma-surface: #f7f7f5;
+  --color-block-lime: #dceeb1;
+  --color-block-lilac: #c5b0f4;
+  --color-block-cream: #f4ecd6;
+  --color-block-pink: #efd4d4;
+  --color-block-mint: #c8e6cd;
+  --color-block-coral: #f3c9b6;
+  --color-block-navy: #1f1d3d;
+  --color-accent-magenta: #ff3d8b;
+  --color-semantic-success: #1ea64a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+  }
+}
+
+.font-handwriting {
+  font-family: 'Nanum Pen Script', 'Gaegu', cursive;
+}
+
+.font-figma-mono {
+  font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.font-display-tight {
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Google Gemini Advanced & AI 유형 테스트",
+  "description": "Google Gemini Advanced 리뉴얼 랜딩페이지 및 요금제별 구글 기능 120% 활용법과 10가지 AI 페르소나 심리테스트",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
