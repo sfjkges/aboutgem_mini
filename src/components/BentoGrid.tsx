@@ -181,7 +181,7 @@ export const BentoGrid: React.FC = () => {
 
               <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 relative aspect-[4/3] w-full bg-slate-950 mb-3">
                 <img
-                  src="/src/assets/images/notebooklm_audio_overview_1793686886947.jpg"
+                  src={`${import.meta.env.BASE_URL}assets/images/notebooklm_audio_overview_1793686886947.jpg`}
                   alt="NotebookLM Audio Overview"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
@@ -214,7 +214,7 @@ export const BentoGrid: React.FC = () => {
 
             <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 relative aspect-[16/9] w-full bg-slate-950 mt-2">
               <img
-                src="/src/assets/images/jules_colab_coding_1793686886188.jpg"
+                src={`${import.meta.env.BASE_URL}assets/images/jules_colab_coding_1793686886188.jpg`}
                 alt="Jules AI Coding Agent and Colab"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"

@@ -81,7 +81,7 @@ export const LiveSandbox: React.FC = () => {
     const startedAt = performance.now();
 
     try {
-      const res = await fetch('/api/gemini/generate', {
+      const res = await fetch(`${import.meta.env.BASE_URL}api/gemini/generate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -529,7 +529,7 @@ export const LiveSandbox: React.FC = () => {
                       </div>
                       <div className="rounded-xl overflow-hidden border border-slate-300 dark:border-white/10 relative aspect-[16/9] max-h-64 w-full bg-slate-950 group">
                         <img
-                          src="/src/assets/images/gemini_advanced_hero_1793686884938.jpg"
+                          src={`${import.meta.env.BASE_URL}assets/images/gemini_advanced_hero_1793686884938.jpg`}
                           alt="Multimodal visual preview"
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-500"
